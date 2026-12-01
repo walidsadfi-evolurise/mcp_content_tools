@@ -507,6 +507,14 @@ class ContentExporter {
   }
 
   /**
+   * Matches a field name against a shell-style pattern (* and ? wildcards).
+   */
+  public static function matchesPattern(string $pattern, string $name): bool {
+    $regex = '/^' . strtr(preg_quote($pattern, '/'), ['\\*' => '.*', '\\?' => '.']) . '$/';
+    return (bool) preg_match($regex, $name);
+  }
+
+  /**
    * Field allowlist logic.
    */
   public function isExposed(string $name, FieldDefinitionInterface $definition): bool {
@@ -518,8 +526,7 @@ class ContentExporter {
       return FALSE;
     }
     foreach ($s['excluded_field_patterns'] as $pattern) {
-      // phpcs:ignore Drupal.Functions.DiscouragedFunctions.Discouraged -- Shell-style patterns are what administrators type; no filesystem access is involved.
-      if ($pattern !== '' && fnmatch($pattern, $name)) {
+      if ($pattern !== '' && self::matchesPattern($pattern, $name)) {
         return FALSE;
       }
     }

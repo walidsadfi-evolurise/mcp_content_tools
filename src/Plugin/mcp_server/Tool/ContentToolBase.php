@@ -110,8 +110,8 @@ abstract class ContentToolBase extends ToolPluginBase {
       return (int) $v;
     }
     if (preg_match('/^(\d+)([hdw])$/', $v, $m)) {
-      $mult = ['h' => 3600, 'd' => 86400, 'w' => 604800][$m[2]];
-      return time() - (int) $m[1] * $mult;
+      $seconds = ['h' => 3600, 'd' => 86400, 'w' => 604800][$m[2]];
+      return time() - (int) $m[1] * $seconds;
     }
     $ts = strtotime($v);
     return $ts === FALSE ? NULL : $ts;

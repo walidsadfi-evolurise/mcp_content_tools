@@ -1,2 +1,8 @@
+formule
+formules
+noerror
+nowarning
 sadfi
+tarifs
+unticked
 walid
