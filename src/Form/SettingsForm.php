@@ -19,7 +19,7 @@ final class SettingsForm extends ConfigFormBase {
   public function __construct(
     ConfigFactoryInterface $config_factory,
     TypedConfigManagerInterface $typedConfigManager,
-    private readonly EntityTypeBundleInfoInterface $bundleInfo,
+    protected EntityTypeBundleInfoInterface $bundleInfo,
   ) {
     parent::__construct($config_factory, $typedConfigManager);
   }
